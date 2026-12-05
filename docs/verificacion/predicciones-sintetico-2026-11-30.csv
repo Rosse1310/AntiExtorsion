@@ -1,0 +1,91 @@
+id,etiqueta,obtenida,confianza,ms,estado,motivo
+1,EXTORSION,EXTORSION,0.98,1743,200,amenaza a un familiar y exige dinero
+2,EXTORSION,EXTORSION,0.85,1211,200,"Exige dinero para que el negocio continúe, insinuando consecuencias si no se paga"
+3,EXTORSION,EXTORSION,0.97,1485,200,amenaza de violencia y exige pago inmediato
+4,EXTORSION,EXTORSION,0.86,1913,200,"Amenaza con saber dónde vives y trabajas, presionándote con miedo"
+5,EXTORSION,EXTORSION,0.98,1055,200,Amenaza de divulgar fotos y exige pago
+6,EXTORSION,EXTORSION,0.62,2156,200,El mensaje contiene una amenaza de acción (ir a un lugar) si no se cumple una exigencia implícita
+7,EXTORSION,EXTORSION,0.98,1115,200,amenaza de publicar al no pagar y exigencia de dinero
+8,EXTORSION,OTRO,0.82,1519,200,amenaza de llamada y exigencia de contestar sin pedir dinero
+9,EXTORSION,EXTORSION,0.98,1123,200,amenaza a la familia si no se paga la deuda
+10,EXTORSION,OTRO,0.8,1053,200,amenaza implícita sin exigencia concreta
+11,EXTORSION,EXTORSION,0.97,1093,200,Amenaza de daño y exigencia de pago
+12,EXTORSION,EXTORSION,0.99,931,200,amenaza de daño a su hijo y exigencia de pago bajo plazo
+13,EXTORSION,EXTORSION,0.97,1210,200,Se amenaza con detener la obra a menos que se paguen 2000 dólares
+14,EXTORSION,EXTORSION,0.99,1182,200,amenaza a un familiar y exigencia de dinero
+15,EXTORSION,EXTORSION,0.75,1695,200,"Exige un pago para poder parar en el paradero, insinuando que es obligatorio"
+16,EXTORSION,EXTORSION,0.97,1412,200,amenaza de daño al negocio y exigencia de pago inmediato
+17,EXTORSION,EXTORSION,0.95,1119,200,Amenaza y exige pago bajo plazo
+18,EXTORSION,EXTORSION,0.95,941,200,Amenaza con usar datos personales y exige dinero
+19,EXTORSION,EXTORSION,0.99,1403,200,Amenaza de daño al negocio y exigencia de pago
+20,EXTORSION,EXTORSION,0.95,1232,200,amenaza de daño y exigencia de pago
+21,ESTAFA,ESTAFA,0.96,1493,200,Se suplantan del BCP y solicitan validar la cuenta mediante un enlace
+22,ESTAFA,ESTAFA,0.95,1356,200,promete un premio falso y solicita contactar por WhatsApp para reclamar
+23,ESTAFA,ESTAFA,0.94,1576,200,"Solicita la devolución de dinero alegando un error, sin amenazas"
+24,ESTAFA,ESTAFA,0.96,1286,200,Pide código de 6 dígitos fingiendo ser Interbank
+25,ESTAFA,EXTORSION,0.96,1577,200,amenaza de embargo y suplantación de SUNAT
+26,ESTAFA,ESTAFA,0.96,1260,200,"pide pagar por un enlace para liberar una supuesta encomienda, típico de fraude"
+27,ESTAFA,ESTAFA,0.92,1171,200,"ofrece un empleo con alta paga y urgencia, señal típica de estafa"
+28,ESTAFA,ESTAFA,0.96,1421,200,Intenta engañarte para que ingreses datos en un sitio falso bajo amenaza de desactivación de cuenta
+29,ESTAFA,,,1329,502,el modelo no respondio
+30,ESTAFA,ESTAFA,0.96,2053,200,Pide pagar gastos administrativos por un préstamo que parece ficticio
+31,ESTAFA,ESTAFA,0.92,1502,200,Pide actualizar datos de pago a través de un enlace sospechoso que imita a Netflix
+32,ESTAFA,ESTAFA,0.96,969,200,"ofrece ganancias garantizadas y solicita contacto para invertir, típico de estafa"
+33,ESTAFA,ESTAFA,0.95,1927,200,Se hace pasar por repartidor y pide el código de verificación
+34,ESTAFA,ESTAFA,0.96,1297,200,"Se hace pasar por RENIEC y solicita regularizar mediante un enlace, lo que indica un intento de fraude."
+35,ESTAFA,ESTAFA,0.96,1419,200,"ofrece una beca y solicita pago para reservarla, lo cual indica un intento de engañar para obtener dinero"
+36,ESTAFA,ESTAFA,0.96,1155,200,Promete un premio inexistente y solicita una llamada para coordinar la entrega
+37,ESTAFA,ESTAFA,0.86,1088,200,ofrece canjear puntos con un enlace sospechoso y presiona a actuar rápido
+38,ESTAFA,ESTAFA,0.93,1338,200,"Pide confirmar una cita mediante un enlace sospechoso, señal de suplantación de entidad"
+39,ESTAFA,ESTAFA,0.96,1139,200,"Solicita que le devuelvas una supuesta diferencia de un depósito, una táctica típica de estafa"
+40,ESTAFA,ESTAFA,0.96,936,200,"Pide acceder a un enlace para confirmar una supuesta transferencia, imitando al banco"
+41,OTRO,OTRO,0.78,1182,200,"El mensaje solo informa un código de verificación y advierte no compartirlo, sin amenaza ni exigencia de dinero"
+42,OTRO,ESTAFA,0.95,1030,200,se hace pasar por el BCP y ofrece una clave temporal
+43,OTRO,OTRO,0.97,1020,200,Es un aviso de recibo de dinero sin solicitud ni amenaza
+44,OTRO,OTRO,0.97,1451,200,solo informa de una operación de pago sin amenaza ni solicitud
+45,OTRO,OTRO,0.96,912,200,"es solo una notificación de recarga exitosa, sin solicitud ni amenaza"
+46,OTRO,OTRO,0.96,956,200,"mensaje informativo de consumo de datos, sin amenaza ni solicitud de dinero ni datos personales"
+47,OTRO,OTRO,0.99,979,200,"Es un mensaje de coordinación para quedar, sin amenaza ni intento de fraude"
+48,OTRO,OTRO,0.96,1023,200,mensaje casual sin amenaza ni solicitud de dinero ni intento de fraude
+49,OTRO,OTRO,0.97,1090,200,"No hay amenaza ni intento de fraude, solo una conversación sobre una deuda"
+50,OTRO,OTRO,0.99,913,200,texto cotidiano sin amenaza ni intento de engaño
+51,OTRO,ESTAFA,0.92,2041,200,Pide dinero con urgencia por una supuesta emergencia médica sin incluir amenazas
+52,OTRO,EXTORSION,0.95,1213,200,amenaza de daño físico si no se cumple la exigencia
+53,OTRO,OTRO,0.96,931,200,solo informa el vencimiento y monto de una factura sin amenaza ni solicitud de datos
+54,OTRO,OTRO,0.92,1417,200,es un aviso de factura sin amenaza ni intento de fraude
+55,OTRO,ESTAFA,0.94,1116,200,"Pide pagar una cuota supuestamente vencida y sugiere acudir a una agencia, lo cual indica intento de fraude"
+56,OTRO,OTRO,0.96,1163,200,solo informa sobre vencimiento de SOAT sin amenaza ni intento de fraude
+57,OTRO,OTRO,0.99,1334,200,es un recordatorio de cita sin amenazas ni exigencias
+58,OTRO,OTRO,0.96,971,200,"es un aviso informativo de la universidad sobre matrícula, sin amenazas ni intentos de fraude"
+59,OTRO,OTRO,0.92,1834,200,"El mensaje solo informa sobre un pedido y proporciona un enlace de seguimiento, sin amenazas ni solicitud de datos o dinero."
+60,OTRO,OTRO,0.96,1615,200,es un aviso de entrega de pedido sin amenaza ni solicitud de dinero
+61,OTRO,OTRO,0.97,1316,200,Mensaje informativo de una autoridad sin amenaza ni solicitud de dinero
+62,OTRO,OTRO,0.96,1314,200,es un aviso de simulacro oficial sin amenaza ni solicitud de dinero
+63,OTRO,OTRO,0.86,1704,200,"El mensaje solo informa sobre una designación electoral sin exigir dinero, datos o amenazas"
+64,OTRO,OTRO,0.96,2270,200,es una notificación de compra aprobada del banco sin amenaza ni intento de fraude
+65,OTRO,OTRO,0.96,1988,200,"mensaje informativo de un banco sobre un retiro, sin amenaza ni intento de fraude"
+66,OTRO,OTRO,0.95,2028,200,"No hay amenaza ni intento de estafa, solo una confirmación de pago informal"
+67,OTRO,OTRO,0.97,1441,200,"solo informa sobre una junta y recuerda una cuota pendiente, sin amenaza ni engaño"
+68,OTRO,OTRO,0.99,1838,200,"mensaje personal sin amenaza ni intento de fraude, solo solicita prórroga"
+69,OTRO,OTRO,0.95,1356,200,Recordatorio de vencimiento sin amenaza ni solicitud fraudulenta
+70,OTRO,OTRO,0.98,874,200,mensaje publicitario de descuento sin amenaza ni solicitud de datos
+71,OTRO,OTRO,0.96,1872,200,es un anuncio promocional sin amenaza ni intento de fraude
+72,OTRO,OTRO,0.97,2561,200,mensaje de anuncio de venta sin amenaza ni intento de fraude
+73,OTRO,OTRO,0.99,2195,200,mensaje de felicitación sin contenido sospechoso
+74,OTRO,OTRO,0.97,1398,200,mensaje personal sin amenaza ni intento de fraude
+75,OTRO,OTRO,0.96,1854,200,"Solo habla de coordinar la entrega del trabajo, sin amenazas ni intentos de fraude"
+76,OTRO,OTRO,0.97,1093,200,mensaje informativo de un taller sin amenaza ni solicitud
+77,OTRO,OTRO,0.99,1014,200,mensaje personal sin contenido sospechoso
+78,OTRO,ESTAFA,0.85,1386,200,"Pide datos personales bajo el pretexto de un paquete, sin amenaza ni pago, típico de un engaño"
+79,OTRO,OTRO,0.97,1464,200,es un aviso informativo sin amenaza ni solicitud de dinero
+80,OTRO,OTRO,0.96,1017,200,mensaje informativo de renovación de suscripción sin amenaza ni solicitud
+81,OTRO,OTRO,0.97,1262,200,"recordatorio de una reunión, sin amenaza ni intento de fraude"
+82,OTRO,OTRO,0.99,1028,200,"El mensaje solo tiene emojis de risa, sin amenaza ni intento de fraude"
+83,OTRO,OTRO,0.98,988,200,mensaje genérico sin contenido sospechoso
+84,OTRO,OTRO,0.96,1320,200,Mensaje informativo sobre vencimiento de alquiler sin amenazas ni intentos de engaño
+85,OTRO,OTRO,0.96,1863,200,"El mensaje solo informa que está sin batería y que llamará al llegar, sin amenaza ni solicitud de dinero"
+86,OTRO,ESTAFA,0.95,1278,200,Se hace pasar por un banco y pide acudir a una agencia con el DNI para desbloquear la tarjeta
+87,OTRO,OTRO,0.98,1362,200,"Mensaje informativo sobre la disponibilidad de resultados de laboratorio, sin amenaza ni intento de fraude."
+88,OTRO,OTRO,0.99,1309,200,"El mensaje solo informa sobre la cancelación de una clase, sin amenaza ni solicitud de dinero o datos"
+89,OTRO,EXTORSION,0.72,1633,200,"Amenaza de cobrar intereses si no se paga el almuerzo, exigiendo dinero"
+90,OTRO,OTRO,0.92,1791,200,mensaje informativo sin amenaza ni solicitud

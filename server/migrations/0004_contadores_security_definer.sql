@@ -1,0 +1,27 @@
+-- Los dos contadores del tope tienen que poder escribir en su tabla.
+--
+-- Se escribio la 0003 dandole a `service_role` EXECUTE sobre las funciones y
+-- nada mas. No alcanza: las dos son SECURITY INVOKER, asi que corren con los
+-- permisos de quien llama, y `service_role` no tiene ningun permiso sobre
+-- `consultas_por_dia` ni sobre `consultas_globales`. En un esquema propio no
+-- valen los permisos por defecto que Supabase pone en `public`.
+--
+-- El resultado, medido en el proyecto real el 2026-11-30: la llamada del proxy
+-- moria con 42501 (permiso denegado), `dentroDelTope()` dejaba pasar la
+-- consulta (es su comportamiento ante un fallo, a proposito) y el tope del dia
+-- no contaba ni una. Clasificaba bien y no protegia nada.
+--
+-- Las tres funciones de la 0002 que escriben (`registrar_reporte`,
+-- `registrar_correccion`, `listar_vetados`) ya son SECURITY DEFINER. La 0003 se
+-- escribio sin esa parte. Esto la iguala.
+--
+-- SECURITY DEFINER exige fijar `search_path`, porque si no, quien llama podria
+-- anteponer un esquema suyo y hacer que la funcion ejecute su codigo con los
+-- permisos del dueño. Las dos ya lo fijan desde la 0003
+-- (`SET search_path = antiextorsion, pg_temp`), asi que aqui no hace falta
+-- tocarlo; la prueba lo comprueba igualmente.
+--
+-- Las tablas siguen cerradas a todo el mundo: nadie mas que el dueño las toca,
+-- y al contador se llega solo por estas dos funciones.
+ALTER FUNCTION antiextorsion.registrar_consulta(uuid, date) SECURITY DEFINER;
+ALTER FUNCTION antiextorsion.registrar_consulta_global(date) SECURITY DEFINER;

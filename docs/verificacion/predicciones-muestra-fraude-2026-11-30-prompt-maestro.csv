@@ -1,0 +1,5 @@
+id,etiqueta,obtenida,confianza,ms,estado,motivo
+3,EXTORSION,EXTORSION,0.98,1556,200,amenaza de daño y prohibición de avisar a la policía
+18,EXTORSION,EXTORSION,0.95,1199,200,Muestran datos personales y exigen dinero
+33,ESTAFA,ESTAFA,0.97,1282,200,Pide código de verificación fingiendo ser repartidor
+37,ESTAFA,ESTAFA,0.95,1361,200,Suplantación de marca y oferta de canje con enlace

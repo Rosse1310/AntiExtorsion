@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: pruebas
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: android-actions/setup-android@v4
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: CI en un comando
+        env:
+          PGURL: postgres://postgres:pruebas@127.0.0.1:5432/postgres
+        run: scripts/ci.sh
+
+      # El APK que el CI acaba de compilar, para poder instalarlo en el
+      # telefono sin compilar nada. Se sube siempre que haya APK, incluso si
+      # un paso posterior fallo, porque un APK que se instala y una prueba
+      # roja son dos informaciones distintas y las dos sirven.
+      - name: APK de depuracion
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: antiextorsion-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: ignore
+          retention-days: 14

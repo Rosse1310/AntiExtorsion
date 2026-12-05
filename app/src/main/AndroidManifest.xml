@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  REVISION HUMANA CERRADA el 2026-12-04 (revisado por Claude, aprobado por la duena de esta copia local).
+  Motivo de la marca: este archivo declara los permisos de la
+  app. Cada permiso que pida tiene que poder justificarse ante la persona que
+  la instala.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- SPEC F1: la app analiza los SMS entrantes en el propio telefono. -->
+    <uses-permission android:name="android.permission.RECEIVE_SMS" />
+
+    <!--
+      Declarado porque es verdad: sin telefonia esta app no hace nada. No
+      analiza SMS, no bloquea llamadas y no tiene para que instalarse. El
+      SPEC fija un solo dispositivo de prueba, un Samsung Galaxy A31.
+    -->
+    <uses-feature
+        android:name="android.hardware.telephony"
+        android:required="true" />
+
+    <!--
+      SPEC F8: el filtrado de llamadas deja pasar a los contactos aunque esten
+      en la lista vetada, asi que hay que poder consultar la agenda. La app no
+      la copia ni la recorre: consulta un numero y se queda con si hay
+      coincidencia.
+
+      OJO: la exclusion por agenda de los SMS se quito el 2026-11-28. Los
+      mensajes de contactos tambien se clasifican, porque un numero guardado
+      despues de un primer contacto si puede extorsionar. Este permiso se queda
+      por las llamadas, no por los mensajes.
+    -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+
+    <!--
+      SPEC F2, revisado el 2026-11-28: la clasificacion la hace una API de IA
+      fuera del telefono, asi que el texto anonimizado del mensaje sale por
+      internet hacia el proxy. Es el permiso mas grande que pide esta app y el
+      que hay que explicarle a quien la instala.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+      Para no preguntar cuando se sabe que no hay red. Es un permiso normal,
+      no uno que la persona tenga que conceder.
+    -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!--
+      El reintento de las consultas encoladas se programa con setPersisted, y
+      eso exige este permiso: sin el, la cola se perderia al reiniciar el
+      telefono, que es justo el caso borde que el SPEC no acepta (C13).
+    -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+
+    <!--
+      SPEC F3: la alerta se muestra como notificacion. Desde Android 13 hay
+      que pedirlo; antes el sistema lo ignora, asi que declararlo no cambia
+      nada en el telefono de prueba.
+    -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:label="AntiExtorsion"
+        android:supportsRtl="true">
+
+        <!--
+          El lanzador es la pantalla del detector: es el primer entregable
+          funcional (E0 del PLAN seccion 4b) y lo que se muestra en clase.
+        -->
+        <activity
+            android:name=".DetectorActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+          android:permission exige que quien entregue el aviso tenga
+          BROADCAST_SMS, que solo tiene el sistema. Sin eso, cualquier app
+          del telefono podria mandarle a este receptor un SMS inventado.
+        -->
+        <receiver
+            android:name=".ReceptorSms"
+            android:exported="true"
+            android:permission="android.permission.BROADCAST_SMS">
+            <intent-filter>
+                <action android:name="android.provider.Telephony.SMS_RECEIVED" />
+            </intent-filter>
+        </receiver>
+
+        <!--
+          SPEC C13: vuelve a preguntar por las consultas que quedaron en la
+          cola, cuando hay red. android:permission exige que quien lo arranque
+          tenga BIND_JOB_SERVICE, que solo tiene el sistema.
+        -->
+        <service
+            android:name=".remoto.TrabajoDeReintento"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!--
+          SPEC F5 y F7 (T10 y T11): envia los reportes de la cola y descarga
+          la lista vetada, cuando hay red. Igual que el de arriba, solo el
+          sistema puede arrancarlo.
+        -->
+        <service
+            android:name=".remoto.TrabajoDeSincronizacion"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <!--
+          SPEC F8: el filtrado de llamadas. android:permission exige que quien
+          se conecte a este servicio tenga BIND_SCREENING_SERVICE, que solo
+          tiene el sistema. El servicio no hace nada hasta que la persona le
+          concede el rol de filtrado en una pantalla del sistema.
+        -->
+        <service
+            android:name=".llamadas.ServicioDeFiltrado"
+            android:exported="true"
+            android:permission="android.permission.BIND_SCREENING_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.CallScreeningService" />
+            </intent-filter>
+        </service>
+    </application>
+
+</manifest>

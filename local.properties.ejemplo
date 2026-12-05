@@ -1,0 +1,30 @@
+# Copia este archivo como `local.properties` y rellena los dos valores.
+#
+# `local.properties` NO esta en git (lo ignora .gitignore), y por eso el APK
+# que construye el CI sale sin configurar: compila, se instala y recibe los
+# SMS, pero no los clasifica, y la pantalla lo dice.
+#
+# NINGUNO DE ESTOS DOS VALORES ES LA CLAVE DE LA API DE IA. Esa clave vive solo
+# dentro del proxy, como variable de entorno, y el paso 4/6 del CI la busca en
+# el APK y falla si aparece (criterio C15).
+
+# La direccion de la Edge Function, que se ve en el panel de Supabase despues
+# de desplegarla. Ver proxy/README.md.
+PROXY_URL=https://TU-REFERENCIA.supabase.co/functions/v1/clasificar
+
+# La clave publica del proyecto de Supabase, la que va en el encabezado
+# `apikey`. Es publica por diseño: sirve para que la puerta de entrada acepte
+# la peticion, no para leer datos.
+#
+# OJO: si tu proyecto todavia usa la clave `anon` antigua, que es un JWT y
+# empieza por `eyJ`, el paso 4/6 del CI va a FALLAR sobre el APK, porque busca
+# ese patron para que nadie meta un token de servidor en el binario. Usa la
+# clave publicable nueva. Si no puedes, hay que hablarlo antes de aflojar el
+# patron del buscador: aflojarlo es renunciar a la deteccion que lo justifica.
+PROXY_CLAVE=
+
+# La direccion base del proyecto de Supabase, sin nada detras (tareas T10 y
+# T11): a ella se envian los reportes y de ella se descarga la lista vetada.
+# Usa la misma PROXY_CLAVE. Si queda vacia, la app clasifica y alerta igual,
+# pero no reporta ni descarga la lista, y la pantalla lo dice.
+SERVIDOR_URL=https://TU-REFERENCIA.supabase.co

@@ -1,0 +1,26 @@
+# Gradle
+.gradle/
+build/
+local.properties
+
+# Android
+*.apk
+*.aab
+*.keystore
+*.jks
+
+# Datos que no deben entrar en git nunca
+# (la clave de servicio del servidor y los consentimientos de los
+#  participantes; ver PLAN seccion 1 y ADR-7)
+secrets.properties
+.env
+consentimientos/
+
+# Entornos de desarrollo
+.idea/
+*.iml
+.DS_Store
+
+# Generados por herramientas, no van a git
+.kotlin/
+proxy/supabase/.temp/

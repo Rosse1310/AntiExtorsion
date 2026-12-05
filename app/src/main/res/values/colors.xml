@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Los colores del panel de inicio. Cada clase tiene un fondo claro y un texto
+  oscuro del mismo tono, para que se lea igual en cualquier tema: rojo para
+  extorsion, ambar para estafa, verde azulado para lo normal.
+-->
+<resources>
+    <color name="extorsion_fondo">#FFFCEBEB</color>
+    <color name="extorsion_texto">#FF791F1F</color>
+    <color name="extorsion_barra">#FFE24B4A</color>
+
+    <color name="estafa_fondo">#FFFAEEDA</color>
+    <color name="estafa_texto">#FF633806</color>
+    <color name="estafa_barra">#FFEF9F27</color>
+
+    <color name="normal_fondo">#FFE1F5EE</color>
+    <color name="normal_texto">#FF085041</color>
+    <color name="normal_barra">#FF1D9E75</color>
+
+    <color name="neutro_fondo">#1F888780</color>
+    <color name="neutro_barra">#40888780</color>
+    <color name="neutro_texto">#FF5F5E5A</color>
+
+    <color name="bien_fondo">#FFEAF3DE</color>
+    <color name="bien_texto">#FF27500A</color>
+    <color name="aviso_fondo">#FFFAEEDA</color>
+    <color name="aviso_texto">#FF633806</color>
+    <color name="mal_fondo">#FFFCEBEB</color>
+    <color name="mal_texto">#FF791F1F</color>
+
+    <color name="marca_fondo">#FFE1F5EE</color>
+    <color name="marca_texto">#FF085041</color>
+</resources>

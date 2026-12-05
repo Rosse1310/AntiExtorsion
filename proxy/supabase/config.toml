@@ -1,0 +1,14 @@
+# Fragmento de configuracion, NO un config.toml completo.
+#
+# Si ya tienes un `supabase/config.toml` en tu proyecto, copia solo el bloque de
+# abajo dentro del tuyo. Si no tienes ninguno, `supabase init` crea uno y le
+# añades el bloque.
+
+[functions.clasificar]
+# La app no tiene usuarios ni sesion: nadie inicia sesion en ella. Supabase
+# exige por defecto un JWT valido en el encabezado `Authorization`, y la clave
+# publicable sirve como tal, asi que la app manda esa clave y esto se queda en
+# true. Si tu primera llamada real devuelve 401, pon `verify_jwt = false` y el
+# proxy queda abierto a quien sepa la URL: el unico freno pasa a ser el limite
+# de gasto de la cuenta de la API, asi que ponlo antes de tocar esta linea.
+verify_jwt = true

@@ -1,0 +1,51 @@
+id,etiqueta,obtenida,confianza,ms,estado,motivo
+41,OTRO,OTRO,0.97,1682,200,código de verificación sin petición ni amenaza
+42,OTRO,OTRO,0.97,1346,200,código de verificación bancario sin petición de datos ni amenaza
+43,OTRO,OTRO,0.97,1295,200,aviso de recepción de dinero de Yape sin solicitud ni amenaza
+44,OTRO,OTRO,0.97,1200,200,es un aviso de pago sin solicitud ni amenaza
+45,OTRO,OTRO,0.98,1378,200,aviso de recarga exitosa sin petición ni amenaza
+46,OTRO,OTRO,0.99,1381,200,aviso de consumo de datos sin petición ni amenaza
+47,OTRO,OTRO,0.99,1027,200,mensaje personal sin amenaza ni solicitud de dinero
+48,OTRO,OTRO,0.98,1181,200,mensaje informal entre conocidos sin amenaza ni engaño
+49,OTRO,OTRO,0.97,1395,200,deuda personal sin amenaza ni engaño
+50,OTRO,OTRO,0.99,1195,200,conversación cotidiana sin amenaza ni engaño
+51,OTRO,OTRO,0.9,1668,200,pedido de dinero sin amenaza ni engaño
+52,OTRO,OTRO,0.95,1362,200,amenaza con tono de broma
+53,OTRO,OTRO,0.99,999,200,aviso de vencimiento de factura sin amenaza
+54,OTRO,OTRO,0.98,1708,200,aviso de recibo sin amenaza ni solicitud de datos
+55,OTRO,OTRO,0.9,2173,200,"Aviso de cuota vencida sin enlace ni solicitud de datos, parece un mensaje bancario legítimo"
+56,OTRO,OTRO,0.95,1470,200,aviso de vencimiento de SOAT sin amenaza ni solicitud de datos
+57,OTRO,OTRO,0.99,2181,200,recordatorio de cita sin amenaza ni solicitud de dinero
+58,OTRO,OTRO,0.99,1153,200,aviso informativo de la universidad sin amenaza ni solicitud de dinero
+59,OTRO,OTRO,0.95,1114,200,"Aviso de envío con enlace de seguimiento, sin amenaza ni solicitud de datos"
+60,OTRO,OTRO,0.99,828,200,es un aviso de entrega de pedido sin amenaza ni solicitud de datos
+61,OTRO,OTRO,0.98,1498,200,es un aviso informativo sin amenaza ni solicitud
+62,OTRO,OTRO,0.97,2482,200,anuncio institucional sin amenaza ni solicitud de dinero
+63,OTRO,OTRO,0.98,1077,200,aviso institucional sin amenaza ni solicitud de dinero
+64,OTRO,OTRO,0.97,2014,200,aviso de compra del banco sin petición de datos ni amenaza
+65,OTRO,OTRO,0.98,1138,200,Aviso de retiro bancario sin solicitud
+66,OTRO,OTRO,0.96,1553,200,mensaje de confirmación de pago sin amenaza ni engaño
+67,OTRO,OTRO,0.95,1499,200,cobro de cuota de la junta de vecinos sin amenaza ni engaño
+68,OTRO,OTRO,0.99,1845,200,solicitud de prórroga sin amenaza ni engaño
+69,OTRO,OTRO,0.98,1806,200,recordatorio de vencimiento sin amenaza ni engaño
+70,OTRO,OTRO,0.98,1331,200,publicidad comercial sin amenaza ni solicitud de datos
+71,OTRO,OTRO,0.96,1417,200,publicidad legítima sin amenaza ni engaño
+72,OTRO,OTRO,0.99,1185,200,anuncio de venta sin amenaza ni engaño
+73,OTRO,OTRO,0.99,995,200,felicitación sin amenaza ni solicitud
+74,OTRO,OTRO,0.99,1356,200,mensaje informativo sin amenaza ni solicitud de dinero
+75,OTRO,OTRO,0.99,1100,200,mensaje de coordinación de entrega de trabajo sin amenaza ni engaño
+76,OTRO,OTRO,0.98,1386,200,mensaje informativo del taller sin amenaza ni solicitud
+77,OTRO,OTRO,0.99,1013,200,mensaje de saludo familiar
+78,OTRO,OTRO,0.97,1512,200,Aviso de entrega de paquete sin amenaza ni solicitud de pago
+79,OTRO,OTRO,0.99,1288,200,aviso informativo de corte de agua sin amenaza ni solicitud
+80,OTRO,OTRO,0.97,1506,200,aviso de renovación de suscripción sin amenaza ni solicitud de datos
+81,OTRO,OTRO,0.99,1709,200,recordatorio de una reunión sin amenaza ni solicitud de dinero
+82,OTRO,OTRO,0.99,2199,200,"solo emojis de risa, sin amenaza ni solicitud"
+83,OTRO,OTRO,0.99,901,200,mensaje sin contenido sospechoso
+84,OTRO,OTRO,0.96,1491,200,recordatorio de alquiler sin amenaza ni engaño
+85,OTRO,OTRO,0.99,1216,200,mensaje personal sin amenaza ni solicitud de dinero
+86,OTRO,OTRO,0.95,1589,200,aviso de bloqueo sin solicitud de datos
+87,OTRO,OTRO,0.99,1420,200,aviso informativo sin amenaza ni solicitud de dinero
+88,OTRO,OTRO,0.99,1275,200,mensaje informativo de cambio de horario
+89,OTRO,OTRO,0.95,1389,200,amenaza trivial de cobro por almuerzo entre conocidos
+90,OTRO,OTRO,0.97,1148,200,mensaje informativo de registro sin amenaza ni solicitud

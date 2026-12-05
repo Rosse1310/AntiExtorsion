@@ -1,0 +1,93 @@
+# Lexico de las siete senales del SPEC F2.
+#
+# Formato: SENAL|tipo|valor
+#   tipo "termino": se busca como subcadena del texto ya normalizado.
+#   tipo "patron":  expresion regular sobre el texto ya normalizado.
+#
+# Los terminos van en minusculas y sin tildes, porque se comparan contra texto
+# que ya paso por NormalizadorTexto. Hay una prueba que lo verifica.
+#
+# Regla al editar este archivo: cada entrada tiene que ser especifica. Una
+# palabra suelta y comun enciende la senal en mensajes normales y arruina C2,
+# el criterio de falsos positivos. Dos ejemplos reales de esa trampa:
+#   - "familia" sola encenderia AMENAZA en "saludos a tu familia".
+#   - "claro" como entidad encenderia SUPLANTACION en "claro que si".
+# Por eso ninguna de las dos esta aqui.
+
+# --- AMENAZA: dano a la persona o a los suyos si no cumple. ---
+AMENAZA|termino|sabemos donde vives
+AMENAZA|termino|sabemos donde estudia
+AMENAZA|termino|sabemos donde trabajas
+AMENAZA|termino|sabemos quien es tu
+AMENAZA|termino|tenemos fotos de tu
+AMENAZA|termino|pasa algo a tu
+AMENAZA|termino|le pasa algo a
+AMENAZA|termino|atentado
+AMENAZA|termino|sicario
+AMENAZA|termino|lamentar las consecuencias
+AMENAZA|termino|no respondemos por
+AMENAZA|patron|\b(te|los|las|lo) (vamos a|voy a|van a) (matar|reventar|quemar|desaparecer|buscar)\b
+AMENAZA|patron|\b(granada|dinamita|bala|balas|arma)\b
+
+# --- PLAZO: urgencia con fecha limite. ---
+PLAZO|termino|hoy mismo
+PLAZO|termino|ultimo aviso
+PLAZO|termino|ultima oportunidad
+PLAZO|termino|antes de las
+PLAZO|termino|el plazo vence
+PLAZO|termino|tiempo limite
+PLAZO|patron|\b\d+ ?(hora|horas|minuto|minutos)\b
+PLAZO|patron|\btienes (hasta|solo)\b
+
+# --- DINERO: monto o canal de pago. ---
+DINERO|termino|yape
+DINERO|termino|plin
+DINERO|termino|usdt
+DINERO|termino|bitcoin
+DINERO|termino|cripto
+DINERO|termino|billetera digital
+DINERO|termino|cuenta interbancaria
+DINERO|termino|numero de cuenta
+DINERO|patron|\bs/ ?\d
+DINERO|patron|\$ ?\d
+DINERO|patron|\b\d+ ?(soles|dolares)\b
+DINERO|patron|\b(deposita|transfiere|paga|abona) \S+ ?\d
+
+# --- SILENCIO: orden de no avisar. Exclusiva de la extorsion. ---
+SILENCIO|termino|no avises
+SILENCIO|termino|no le digas a nadie
+SILENCIO|termino|no denuncies
+SILENCIO|termino|no reportes
+SILENCIO|termino|no llames a la policia
+SILENCIO|termino|nada de policia
+SILENCIO|termino|esto queda entre nosotros
+SILENCIO|termino|si hablas
+
+# --- SUPLANTACION: se hace pasar por una entidad conocida. ---
+SUPLANTACION|termino|interbank
+SUPLANTACION|termino|scotiabank
+SUPLANTACION|termino|banco de la nacion
+SUPLANTACION|termino|banco de credito
+SUPLANTACION|termino|movistar
+SUPLANTACION|termino|bitel
+SUPLANTACION|termino|reniec
+SUPLANTACION|termino|indecopi
+SUPLANTACION|patron|\b(bcp|bbva|sunat|essalud|onp|sbs|entel)\b
+
+# --- ENLACE: direccion web, acortador o dominio que imita una marca. ---
+ENLACE|patron|https?://
+ENLACE|patron|\bwww\.
+ENLACE|patron|\b[a-z0-9-]+\.(xyz|top|click|link|info|online|site|shop|icu)\b
+ENLACE|patron|\b(bit\.ly|tinyurl|cutt\.ly|acortar)\b
+
+# --- PREMIO: recompensa que nadie pidio. ---
+PREMIO|termino|felicidades
+PREMIO|termino|felicitaciones
+PREMIO|termino|has sido seleccionado
+PREMIO|termino|fuiste seleccionado
+PREMIO|termino|has ganado
+PREMIO|termino|ganaste
+PREMIO|termino|eres el ganador
+PREMIO|termino|sorteo
+PREMIO|termino|premio acumulado
+PREMIO|termino|reclama tu premio

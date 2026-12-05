@@ -1,0 +1,24 @@
+# Configuracion de detekt. Se construye sobre la configuracion por defecto
+# (buildUponDefaultConfig = true en build.gradle.kts), asi que aqui solo van
+# las diferencias.
+#
+# Criterio de "sin hallazgos criticos" del PLAN seccion 3: cero hallazgos de
+# severidad error. Ese es el umbral que corta el CI.
+build:
+  maxIssues: 0
+
+naming:
+  FunctionNaming:
+    # Los nombres de prueba van entre backticks y en espanol, como
+    # `android no esta en el classpath de core-rules`.
+    ignoreAnnotated:
+      - 'Test'
+    excludes:
+      - '**/test/**'
+
+style:
+  MagicNumber:
+    excludes:
+      - '**/test/**'
+  MaxLineLength:
+    maxLineLength: 120

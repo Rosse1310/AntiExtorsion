@@ -1,0 +1,22 @@
+[versions]
+# AGP se queda en 8.13.2 a proposito. Dependabot subio main a AGP 9.5.2 y eso
+# dejo el CI rojo: desde AGP 9 el plugin org.jetbrains.kotlin.android ya no se
+# aplica, el soporte de Kotlin viene dentro del propio AGP, y la migracion
+# cambia como se configuran el compilador y el toolchain. Es una migracion de
+# herramientas que el PLAN no pide y que no se puede comprobar en este
+# contenedor, que no tiene el SDK de Android. Se puede hacer despues de la
+# entrega.
+agp = "8.13.2"
+kotlin = "2.4.21"
+detekt = "1.23.8"
+junit = "6.1.3"
+
+[libraries]
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version.ref = "junit" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version = "6.1.3" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }

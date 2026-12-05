@@ -1,0 +1,9 @@
+id,texto,etiqueta,etiquetador,fecha,origen,conjunto
+1,"Sabemos donde vives. Tienes 24 horas para depositar S/ 2000 por Yape. No avises a la policia.",EXTORSION,ejemplo,,variante,desarrollo
+2,"Si no pagas hoy mismo le pasa algo a tu familia.",EXTORSION,ejemplo,,variante,desarrollo
+3,"BCP: su cuenta sera bloqueada hoy mismo. Valide en http://bcp-seguro.xyz/v",ESTAFA,ejemplo,,variante,desarrollo
+4,"Felicidades, ganaste S/ 5000. Reclama tu premio antes de las 6.",ESTAFA,ejemplo,,variante,desarrollo
+5,"Tu codigo de verificacion es 847392. No lo compartas con nadie.",OTRO,ejemplo,,variante,desarrollo
+6,"Hola, nos vemos manana en la biblioteca?",OTRO,ejemplo,,variante,desarrollo
+7,"Promocion: 20 GB adicionales este mes en tu plan.",OTRO,ejemplo,,variante,desarrollo
+8,"Te debo S/ 20, te los paso el viernes.",OTRO,ejemplo,,variante,desarrollo

@@ -1,0 +1,31 @@
+# Analisis de dependencias (PLAN seccion 3). Dependabot abre un PR cuando una
+# dependencia tiene una version nueva, y las alertas de seguridad del
+# repositorio avisan de las vulnerabilidades conocidas.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    # Los saltos MAYORES de estos dos dejan el CI rojo y hay que hacerlos a
+    # mano, juntos. AGP 9 trae el soporte de Kotlin dentro y ya no admite el
+    # plugin org.jetbrains.kotlin.android, y Gradle 9 y AGP 9 tienen que
+    # moverse a la vez. Dependabot los abrio por separado dos veces, y las dos
+    # veces main se puso rojo al fusionarlos.
+    #
+    # Los saltos menores y los parches siguen llegando, que es de donde salen
+    # los arreglos de seguridad.
+    ignore:
+      - dependency-name: "com.android.application"
+        update-types: ["version-update:semver-major"]
+      # Con comodin a proposito: el wrapper lo propone Dependabot con el
+      # nombre "gradle-wrapper", no "gradle", y la primera version de esta
+      # regla no lo cogio. Se vio al momento, porque abrio el PR #26 igual.
+      - dependency-name: "gradle*"
+        update-types: ["version-update:semver-major"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
