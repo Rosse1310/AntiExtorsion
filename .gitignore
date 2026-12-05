@@ -24,3 +24,6 @@ consentimientos/
 # Generados por herramientas, no van a git
 .kotlin/
 proxy/supabase/.temp/
+
+# Instrucciones de trabajo locales, no se comparten
+CLAUDE.md
