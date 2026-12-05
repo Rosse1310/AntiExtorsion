@@ -4,8 +4,6 @@ App Android que detecta mensajes de extorsion y estafa recibidos por SMS, alerta
 al usuario, alimenta una base compartida de numeros vetados y silencia las
 llamadas de esos numeros.
 
-Proyecto del curso de Desarrollo Adaptativo. Area de prueba cerrada, no se
-publica en Google Play.
 
 ## Documentos
 
