@@ -44,7 +44,9 @@
     <string name="detector_fallo">No se pudo clasificar: %1$s. Inténtalo de nuevo.</string>
     <string name="detector_aviso">Esto es una sospecha, no una acusación. La app se puede equivocar: quien decide es usted.</string>
     <string name="detector_activar_deteccion">Activar la detección automática</string>
-    <string name="detector_permisos_concedidos">Permisos concedidos. Falta que el teléfono le entregue los SMS a la app.</string>
+    <string name="detector_permisos_concedidos">Permisos concedidos. Todavía no llega ningún SMS: cuando llegue el primero, aquí se confirma que el teléfono se los entrega a la app.</string>
+    <string name="detector_sms_a_medias">Permisos concedidos. Llegaron SMS, pero ninguno terminó de procesarse.</string>
+    <string name="detector_sms_entregados">Permisos concedidos. El teléfono ya le entrega los SMS a la app.</string>
     <string name="detector_permisos_faltan">Faltan permisos. Sin ellos el sistema no entrega ningún SMS a la app.</string>
     <string name="detector_mensajes_recibidos">SMS recibidos por la app: %1$s</string>
     <string name="detector_clasificador_listo">Clasificador remoto configurado. Los SMS que lleguen se envían anonimizados para clasificarlos.</string>

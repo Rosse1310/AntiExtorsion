@@ -14,6 +14,7 @@ import pe.antiextorsion.app.almacen.BaseDeDatos
 import pe.antiextorsion.app.almacen.DiarioDeRecepcion
 import pe.antiextorsion.app.remoto.Ajustes
 import pe.antiextorsion.rules.entrada.ResumenDeRecepcion
+import pe.antiextorsion.rules.panel.EstadoDeDeteccion
 
 /**
  * La parte de la pantalla que enciende la deteccion automatica: dice si esta
@@ -56,15 +57,22 @@ internal class PanelDeDeteccion(private val actividad: Activity) {
         val concedidos = PERMISOS.all {
             actividad.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED
         }
+        val diario = DiarioDeRecepcion(actividad)
+
+        // La misma regla que el indicador de arriba (PanelDeEstado). Antes esta
+        // linea solo miraba los permisos y, con ellos concedidos, seguia
+        // diciendo que faltaba que llegaran SMS aunque ya llegaban: las dos
+        // partes de la pantalla se contradecian (visto en el Xiaomi el
+        // 2026-12-06).
         estado.setText(
-            if (concedidos) {
-                R.string.detector_permisos_concedidos
-            } else {
-                R.string.detector_permisos_faltan
+            when (EstadoDeDeteccion.de(concedidos, diario.emisiones, diario.ultimo != null)) {
+                EstadoDeDeteccion.SIN_PERMISOS -> R.string.detector_permisos_faltan
+                EstadoDeDeteccion.ESPERANDO_SMS -> R.string.detector_permisos_concedidos
+                EstadoDeDeteccion.A_MEDIAS -> R.string.detector_sms_a_medias
+                EstadoDeDeteccion.ACTIVA -> R.string.detector_sms_entregados
             },
         )
 
-        val diario = DiarioDeRecepcion(actividad)
         val hace = diario.ultimoEn?.let { System.currentTimeMillis() - it }
         recibidos.text = actividad.getString(
             R.string.detector_mensajes_recibidos,
