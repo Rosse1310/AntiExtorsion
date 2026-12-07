@@ -29,6 +29,9 @@ internal class PanelDeDeteccion(private val actividad: Activity) {
     private val estado = Vistas.texto(actividad, tamano = Vistas.TAMANO_CUERPO)
     private val recibidos = Vistas.texto(actividad, tamano = Vistas.TAMANO_AVISO)
     private val clasificador = Vistas.texto(actividad, tamano = Vistas.TAMANO_AVISO)
+    private val activar = Vistas.boton(actividad, R.string.detector_activar_deteccion) {
+        actividad.requestPermissions(PERMISOS, CODIGO_DE_PERMISOS)
+    }
 
     /** La vista que se agrega a la pantalla. */
     internal val vista: View = LinearLayout(actividad).apply {
@@ -36,11 +39,7 @@ internal class PanelDeDeteccion(private val actividad: Activity) {
         addView(estado)
         addView(recibidos)
         addView(clasificador)
-        addView(
-            Vistas.boton(actividad, R.string.detector_activar_deteccion) {
-                actividad.requestPermissions(PERMISOS, CODIGO_DE_PERMISOS)
-            },
-        )
+        addView(activar)
     }
 
     /**
@@ -58,6 +57,11 @@ internal class PanelDeDeteccion(private val actividad: Activity) {
             actividad.checkSelfPermission(it) == PackageManager.PERMISSION_GRANTED
         }
         val diario = DiarioDeRecepcion(actividad)
+
+        // Con los permisos ya concedidos el boton no hace nada, y un boton que
+        // siempre dice "Activar" hace creer que falta activar algo. Se oculta,
+        // y vuelve a aparecer solo si se revoca un permiso.
+        activar.visibility = if (concedidos) View.GONE else View.VISIBLE
 
         // La misma regla que el indicador de arriba (PanelDeEstado). Antes esta
         // linea solo miraba los permisos y, con ellos concedidos, seguia

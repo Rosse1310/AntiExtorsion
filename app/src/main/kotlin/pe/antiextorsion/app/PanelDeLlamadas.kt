@@ -28,17 +28,16 @@ internal class PanelDeLlamadas(private val actividad: Activity) {
 
     private val estado = Vistas.texto(actividad, tamano = Vistas.TAMANO_CUERPO)
     private val lista = Vistas.texto(actividad, tamano = Vistas.TAMANO_AVISO)
+    private val activar = Vistas.boton(actividad, R.string.llamadas_activar) {
+        RolDeFiltrado.pedir(actividad, CODIGO_DEL_ROL)
+    }
 
     /** La vista que se agrega a la pantalla. */
     internal val vista: View = LinearLayout(actividad).apply {
         orientation = LinearLayout.VERTICAL
         addView(estado)
         addView(lista)
-        addView(
-            Vistas.boton(actividad, R.string.llamadas_activar) {
-                RolDeFiltrado.pedir(actividad, CODIGO_DEL_ROL)
-            },
-        )
+        addView(activar)
         if (BuildConfig.DEBUG) {
             addView(Vistas.texto(actividad, R.string.llamadas_prueba_aviso, Vistas.TAMANO_AVISO))
             addView(campoDePrueba())
@@ -47,13 +46,19 @@ internal class PanelDeLlamadas(private val actividad: Activity) {
 
     /** Vuelve a mirar el rol y la lista local, y lo dice en pantalla. */
     internal fun refrescar() {
+        val loTenemos = RolDeFiltrado.loTenemos(actividad)
+        val sePuedePedir = RolDeFiltrado.sePuedePedir(actividad)
         estado.setText(
             when {
-                RolDeFiltrado.loTenemos(actividad) -> R.string.llamadas_activo
-                RolDeFiltrado.sePuedePedir(actividad) -> R.string.llamadas_inactivo
+                loTenemos -> R.string.llamadas_activo
+                sePuedePedir -> R.string.llamadas_inactivo
                 else -> R.string.llamadas_no_disponible
             },
         )
+        // El boton solo aparece cuando pedir el rol sirve de algo: si ya lo
+        // tenemos, o si este telefono no lo ofrece, pulsarlo no hace nada y
+        // solo confunde. Vuelve a aparecer si la persona quita el rol.
+        activar.visibility = if (!loTenemos && sePuedePedir) View.VISIBLE else View.GONE
         lista.text = actividad.getString(
             R.string.llamadas_lista_local,
             AlmacenDeVetados(BaseDeDatos(actividad)).cuantos(),
